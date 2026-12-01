@@ -62,12 +62,14 @@ a{color:#1457a6;font-weight:700}
   // 旧完成版の過去ソースで確認できたキャッシュ名のみ削除。-test キャッシュは対象外。
   if(window.caches){
     try{
-      const cacheName='kouji-kantan-pwa-v105';
+      const oldCacheNames=['kouji-kantan-pwa-v105','kouji-kantan-pwa-v106'];
       const names=await caches.keys();
-      if(names.includes(cacheName)){
-        if(!await caches.delete(cacheName))throw new Error('キャッシュ削除に失敗');
-        results.push('Cache: '+cacheName+' 削除確認済み');
-      }else results.push('Cache: '+cacheName+' 既に存在しません');
+      for(const cacheName of oldCacheNames){
+        if(names.includes(cacheName)){
+          if(!await caches.delete(cacheName))throw new Error(cacheName+' の削除に失敗');
+          results.push('Cache: '+cacheName+' 削除確認済み');
+        }else results.push('Cache: '+cacheName+' 既に存在しません');
+      }
     }catch(e){failures.push('Cache: '+(e.message||e))}
   }
   // 旧完成版のURLパスに限定して Service Worker を解除する。
